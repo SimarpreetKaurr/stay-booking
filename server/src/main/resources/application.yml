@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: stay-booking
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/stay_booking}
+    username: ${SPRING_DATASOURCE_USERNAME:stay_booking}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-me-locally}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6380}
+  flyway:
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  port: ${SERVER_PORT:8081}
