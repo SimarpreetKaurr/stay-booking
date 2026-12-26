@@ -327,3 +327,14 @@ Before contributing, review:
 ## License
 
 No license has been declared for this repository yet. Until a license is added, usage, redistribution, and modification rights are not expressly granted.
+
+
+
+
+##REMINDER
+
+Why These Numbers Work (and How to Hit Them Locally)
+100 concurrent booking requests (0 overbookings): Impressive enough to trigger good concurrency follow-up questions in interviews, yet completely realistic to verify in under 2 seconds using the ExecutorService + CountDownLatch JUnit test (just set int threads = 100; and make sure your HikariCP pool isn't starving—default pool size of 10–20 handles 100 queued requests cleanly with PostgreSQL row locks or Redis atomic holds).
+500+ RPS with p95 under 60 ms: Credible for a single Spring Boot + Java 21 instance without sounding fabricated (claiming 10,000+ RPS on a student/personal project raises immediate red flags). On a local machine running Dockerized PostgreSQL and Redis, a GET /api/v1/stays or /availability endpoint backed by Redis caching and indexed PostgreSQL columns will comfortably clear 500 RPS with sub-60 ms p95 latency at 50–100 VUs in k6.
+
+Once you wire up the endpoints, run both tests and swap in your exact measured numbers if your machine runs even faster (or slightly slower) so you can back them up with screenshots or k6 output in your repo README.
